@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Healthy vs Junk Snake - YouTube Playables</title>
+    <!-- REQUIRED: Official YouTube Playables SDK MUST load BEFORE any game code -->
+    <script src="https://youtube.com"></script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+    <div id="hud">
+        <div><span class="score-label">SCORE</span><span id="scoreVal">0</span></div>
+        <div><span class="score-label">LENGTH</span><span id="lengthVal">4</span></div>
+        <div><span id="bestLabel" class="score-label">BEST</span><span id="bestVal">0</span></div>
+        <div class="hud-toggles">
+            <button id="dailyBtn" class="hud-btn daily-btn" type="button" title="View today's total score">📅 <span id="dailyHudVal">0</span></button>
+            <button id="flashCardBtn" class="hud-btn active" type="button" aria-pressed="true" title="Toggle math flash card extra life">🧠 ON</button>
+            <button id="glassesBtn" class="hud-btn" type="button" aria-pressed="false" title="Toggle snake glasses">🕶️ OFF</button>
+        </div>
+    </div>
+
+    <div id="canvas-wrap">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Start / Game Over Overlay -->
+        <div id="overlay">
+            <h1 id="overlayTitle">Snake's Meal and Maths</h1>
+            <p id="overlaySub">
+                🥗 Healthy Food = Grow &amp; +10 pts<br>
+                🍩 Junk Food = Fart &amp; Shrink!<br>
+                ⚠️ Avoid danger signs, walls &amp; shrinking to 0!
+            </p>
+
+            <!-- Daily Score Summary (shown on Game Over) -->
+            <div id="overlayDailyWrap" class="daily-summary hidden">
+                <div class="daily-summary-score">📅 Today's Total: <strong id="overlayDailyScore">0</strong></div>
+                <div class="parent-share-msg">🌟 Show your score to your parents — they'll be so proud!</div>
+            </div>
+
+            <!-- Grade Level Selector -->
+            <div class="grade-picker-wrap">
+                <div class="grade-picker-label">Choose Your Grade:</div>
+                <div id="gradeSelect" class="grade-grid" role="group" aria-label="Select grade level">
+                    <button type="button" class="grade-btn active" data-grade="prek">Pre-K/K</button>
+                    <button type="button" class="grade-btn" data-grade="g1">Grade 1</button>
+                    <button type="button" class="grade-btn" data-grade="g2">Grade 2</button>
+                    <button type="button" class="grade-btn" data-grade="g3">Grade 3</button>
+                    <button type="button" class="grade-btn" data-grade="g4">Grade 4</button>
+                    <button type="button" class="grade-btn" data-grade="g5">Grade 5</button>
+                </div>
+            </div>
+
+            <input
+                id="playerNameInput"
+                type="text"
+                maxlength="16"
+                placeholder="Your nickname"
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Player nickname"
+            />
+            <button id="playBtn">PLAY</button>
+        </div>
+
+        <!-- Math Flash Card Modal (Extra Life Quiz) -->
+        <div id="flashCardModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="fcTitle">
+            <div id="flashCardBox">
+                <div class="fc-badges">
+                    <span id="fcLevel" class="fc-badge">Pre-K &amp; K</span>
+                    <span id="fcTopic" class="fc-badge fc-topic">Number Sense</span>
+                </div>
+                <h2 id="fcTitle">Solve to Save Your Snake!</h2>
+                <div id="fcVisual" class="fc-visual hidden"></div>
+                <div id="fcQuestion" class="fc-question">2 + 3 = ?</div>
+                <div id="fcOptions" class="fc-options"></div>
+                <div id="fcFeedback" class="fc-feedback"></div>
+            </div>
+        </div>
+
+        <!-- Daily Score Popup Modal -->
+        <div id="dailyScoreModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="dailyModalTitle">
+            <div class="daily-modal-box">
+                <h2 id="dailyModalTitle">📅 Today's Progress</h2>
+                <div class="daily-stats">
+                    <div class="daily-stat">
+                        <span class="daily-stat-label">TODAY'S SCORE</span>
+                        <span id="dailyModalScore" class="daily-stat-val">0</span>
+                    </div>
+                    <div class="daily-stat">
+                        <span class="daily-stat-label">ALL-TIME BEST</span>
+                        <span id="dailyModalBest" class="daily-stat-val best">0</span>
+                    </div>
+                    <div class="daily-stat">
+                        <span class="daily-stat-label">QUIZZES SOLVED</span>
+                        <span id="dailyModalSolved" class="daily-stat-val solved">0</span>
+                    </div>
+                </div>
+                <p id="dailyModalMsg" class="parent-share-msg">
+                    🌟 Show your progress and score to your parents!
+                </p>
+                <button id="dailyCloseBtn" type="button">CLOSE</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game scripts (loaded in dependency order) -->
+    <script src="js/config.js"></script>
+    <script src="js/sdk.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/spawner.js"></script>
+    <script src="js/renderer.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/flashcard.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

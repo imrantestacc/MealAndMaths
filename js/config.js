@@ -1,0 +1,92 @@
+// =========================================================
+// GAME CONFIGURATION, DOM REFERENCES & SHARED STATE
+// =========================================================
+
+const CONFIG = {
+    GRID_COUNT: 20,
+    OBSTACLE_COUNT: 8,
+    HEALTHY_FOOD_COUNT: 3,
+    UNHEALTHY_FOOD_COUNT: 2,
+    MAX_BOARD_SIZE: 900,
+    MIN_TILE_SIZE: 10,
+    INITIAL_MOVE_INTERVAL: 140,
+    MIN_MOVE_INTERVAL: 70,
+    SPEED_STEP: 2,
+    HEALTHY_POINTS: 10,
+    JUNK_PENALTY: 5,
+    SWIPE_THRESHOLD: 18,
+    DANCE_NOTE_INTERVAL: 420,
+    HEALTHY_ITEMS: ["salad", "broccoli", "apple", "carrot", "banana", "strawberry"],
+    UNHEALTHY_ITEMS: ["donut", "burger", "pizza", "fries", "icecream", "candy"]
+};
+
+const dom = {
+    hud: document.getElementById("hud"),
+    canvas: document.getElementById("gameCanvas"),
+    overlay: document.getElementById("overlay"),
+    overlayTitle: document.getElementById("overlayTitle"),
+    overlaySub: document.getElementById("overlaySub"),
+    playBtn: document.getElementById("playBtn"),
+    glassesBtn: document.getElementById("glassesBtn"),
+    flashCardBtn: document.getElementById("flashCardBtn"),
+    dailyBtn: document.getElementById("dailyBtn"),
+    dailyHudVal: document.getElementById("dailyHudVal"),
+    gradeSelect: document.getElementById("gradeSelect"),
+    playerNameInput: document.getElementById("playerNameInput"),
+    overlayDailyWrap: document.getElementById("overlayDailyWrap"),
+    overlayDailyScore: document.getElementById("overlayDailyScore"),
+    flashCardModal: document.getElementById("flashCardModal"),
+    flashCardBox: document.getElementById("flashCardBox"),
+    fcLevel: document.getElementById("fcLevel"),
+    fcTopic: document.getElementById("fcTopic"),
+    fcVisual: document.getElementById("fcVisual"),
+    fcQuestion: document.getElementById("fcQuestion"),
+    fcOptions: document.getElementById("fcOptions"),
+    fcFeedback: document.getElementById("fcFeedback"),
+    dailyScoreModal: document.getElementById("dailyScoreModal"),
+    dailyModalScore: document.getElementById("dailyModalScore"),
+    dailyModalBest: document.getElementById("dailyModalBest"),
+    dailyModalSolved: document.getElementById("dailyModalSolved"),
+    dailyCloseBtn: document.getElementById("dailyCloseBtn"),
+    scoreEl: document.getElementById("scoreVal"),
+    lengthEl: document.getElementById("lengthVal"),
+    bestLabel: document.getElementById("bestLabel"),
+    bestEl: document.getElementById("bestVal")
+};
+
+const ctx = dom.canvas.getContext("2d");
+
+const state = {
+    tileSize: 22,
+    displaySize: 880,
+    snake: [],
+    dir: { x: 1, y: 0 },
+    nextDir: { x: 1, y: 0 },
+    foods: [],
+    obstacles: [],
+    particles: [],
+    floatingTexts: [],
+    score: 0,
+    bestScore: 0,
+    dailyScore: 0,
+    dailyDate: "",
+    dailyFlashSolved: 0,
+    gradeLevel: "prek",
+    playerName: "",
+    hasGlasses: false,
+    flashCardEnabled: true,
+    isFlashCardOpen: false,
+    isDailyModalOpen: false,
+    wasRunningBeforeDaily: false,
+    isAwaitingWallTurn: false,
+    flashCardsSolved: 0,
+    invincibleUntil: 0,
+    pendingDeath: null,
+    isRunning: false,
+    isDancing: false,
+    isAudioEnabled: true,
+    isSystemPaused: false,
+    danceTimer: 0,
+    moveInterval: CONFIG.INITIAL_MOVE_INTERVAL,
+    lastTick: 0
+};
