@@ -3,6 +3,7 @@
 // =========================================================
 
 async function init() {
+    setupPlayablesHooks();
     resizeCanvas();
     window.addEventListener("resize", resizeCanvas);
     window.addEventListener("orientationchange", resizeCanvas);

@@ -4,6 +4,26 @@
 
 let currentFlashCard = null;
 let flashCardTimer = null;
+let deferredFlashAction = null;
+
+function scheduleFlashAction(fn, delayMs) {
+    clearFlashCardTimers();
+    flashCardTimer = setTimeout(() => {
+        flashCardTimer = null;
+        if (state.isSystemPaused) {
+            deferredFlashAction = fn;
+            return;
+        }
+        fn();
+    }, delayMs);
+}
+
+function runDeferredFlashAction() {
+    if (!deferredFlashAction || state.isSystemPaused) return;
+    const action = deferredFlashAction;
+    deferredFlashAction = null;
+    action();
+}
 
 function playCelebrationSound() {
     playTone(523, "sine", 0.12);
@@ -21,6 +41,7 @@ function clearFlashCardTimers() {
         clearTimeout(flashCardTimer);
         flashCardTimer = null;
     }
+    deferredFlashAction = null;
 }
 
 function hideFlashCard() {
@@ -110,7 +131,7 @@ function handleFlashCardAnswer(selected, clickedBtn) {
             spawnFloatingText(head.x, head.y, "⭐ +1 LIFE!", "#fee440");
         }
 
-        flashCardTimer = setTimeout(() => {
+        scheduleFlashAction(() => {
             applyRescueAndResume();
         }, 1250);
     } else {
@@ -122,7 +143,7 @@ function handleFlashCardAnswer(selected, clickedBtn) {
         playWrongSound();
 
         const reason = state.pendingDeath ? state.pendingDeath.reason : "Wrong answer!";
-        flashCardTimer = setTimeout(() => {
+        scheduleFlashAction(() => {
             hideFlashCard();
             state.pendingDeath = null;
             gameOver(reason);

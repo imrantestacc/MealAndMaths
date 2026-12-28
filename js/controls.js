@@ -27,7 +27,15 @@ function handleKeyDown(e) {
         return;
     }
 
-    if (state.isFlashCardOpen || state.isDailyModalOpen) return;
+    if (state.isDailyModalOpen) {
+        if (e.key === "Escape") {
+            e.preventDefault();
+            closeDailyModal();
+        }
+        return;
+    }
+
+    if (state.isFlashCardOpen) return;
 
     if ((e.key === "Enter" || e.key === " ") && !state.isRunning && !state.isAwaitingWallTurn && !state.isSystemPaused) {
         e.preventDefault();

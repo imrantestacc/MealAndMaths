@@ -5,8 +5,15 @@
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 function resumeAudioIfNeeded() {
+    if (!canPlayAudio()) return;
     if (audioCtx.state === "suspended") {
-        audioCtx.resume();
+        audioCtx.resume().catch(() => {});
+    }
+}
+
+function suspendAudioIfNeeded() {
+    if (audioCtx.state === "running") {
+        audioCtx.suspend().catch(() => {});
     }
 }
 

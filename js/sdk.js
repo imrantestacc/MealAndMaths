@@ -7,6 +7,8 @@
 const STORAGE_KEY = "yt_snake_data";
 const LEGACY_BEST_KEY = "yt_snake_best";
 const inPlayables = typeof ytgame !== "undefined" && Boolean(ytgame.IN_PLAYABLES_ENV);
+let isCloudDataLoaded = !inPlayables;
+let pausedAt = 0;
 
 function getTodayKey() {
     const now = new Date();
@@ -101,12 +103,14 @@ async function loadPlayerData() {
     if (dom.playerNameInput) {
         dom.playerNameInput.value = state.playerName;
     }
+    isCloudDataLoaded = true;
     updateGradeButtonsUI();
     updateBestDisplay();
     updateDailyDisplay();
 }
 
 async function savePlayerData() {
+    if (inPlayables && !isCloudDataLoaded) return;
     syncDailyDate();
     const payload = JSON.stringify({
         playerName: state.playerName,
@@ -129,7 +133,7 @@ async function savePlayerData() {
 async function reportScore(score) {
     try {
         if (inPlayables) {
-            await ytgame.engagement.sendScore({ value: Math.floor(score) });
+            await ytgame.engagement.sendScore({ value: Math.max(0, Math.floor(score)) });
         }
     } catch (e) { }
 }
@@ -151,15 +155,37 @@ function setupPlayablesHooks() {
     if (!inPlayables) return;
 
     state.isAudioEnabled = ytgame.system.isAudioEnabled();
+    if (!state.isAudioEnabled && typeof suspendAudioIfNeeded === "function") {
+        suspendAudioIfNeeded();
+    }
     ytgame.system.onAudioEnabledChange((enabled) => {
         state.isAudioEnabled = enabled;
+        if (enabled && !state.isSystemPaused) {
+            resumeAudioIfNeeded();
+        } else {
+            suspendAudioIfNeeded();
+        }
     });
     ytgame.system.onPause(() => {
         state.isSystemPaused = true;
+        pausedAt = performance.now();
+        suspendAudioIfNeeded();
+        savePlayerData();
     });
     ytgame.system.onResume(() => {
+        const now = performance.now();
+        if (pausedAt > 0 && state.invincibleUntil > pausedAt) {
+            state.invincibleUntil += now - pausedAt;
+        }
+        pausedAt = 0;
         state.isSystemPaused = false;
-        state.lastTick = performance.now();
+        state.lastTick = now;
+        if (state.isAudioEnabled) {
+            resumeAudioIfNeeded();
+        }
+        if (typeof runDeferredFlashAction === "function") {
+            runDeferredFlashAction();
+        }
     });
 }
 
@@ -174,5 +200,3 @@ function notifyGameReady() {
         ytgame.game.gameReady();
     }
 }
-
-setupPlayablesHooks();

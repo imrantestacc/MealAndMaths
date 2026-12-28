@@ -75,6 +75,7 @@ function createInitialSnake() {
 }
 
 function startGame() {
+    if (state.isSystemPaused) return;
     resumeAudioIfNeeded();
     saveNicknameFromInput();
     hideFlashCard();
